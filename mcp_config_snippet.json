@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mysql-local": {
+      "command": "uv",
+      "args": ["run", "src/mcp_server.py"]
+    }
+  }
+}

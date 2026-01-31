@@ -1,0 +1,47 @@
+# Diretrizes de Desenvolvimento
+
+## Gerenciamento de Pacotes (Strict UV)
+
+- **Regra Estrita**: Nunca use pip ou poetry. Use sempre o uv da Astral.
+- **Comandos Padrão**:
+  - `uv add <lib>` - Para adicionar dependências
+  - `uv run <script>` - Para executar scripts
+  - `uv sync` - Para sincronizar dependências
+- O ambiente virtual `.venv` deve ser respeitado e gerenciado pelo UV
+
+## Stack de Banco de Dados
+
+- **Banco**: MySQL 8.0 (via Docker Container)
+- **Admin**: PHPMyAdmin (localhost:8080)
+- **Conexão**: Use variáveis do `.env`, nunca hardcoded
+- **ORM Preferido**: SQLAlchemy (Async) ou SQLModel
+
+## Estrutura de Pastas (Scaffold)
+
+```
+/
+├── src/              # Código fonte da aplicação
+│   ├── llm/         # Lógica de integração com IA
+│   └── prompt_engineering/  # Templates de prompts
+├── config/          # Configurações do sistema
+├── data/           # Arquivos locais (ignorados no git)
+└── tests/          # Scripts de teste e verificação
+```
+
+## Comportamento do Agente (Vibe Coding)
+
+### Autonomia
+
+- O agente deve ser autônomo
+- Se faltar uma biblioteca, instalar automaticamente usando `uv add`
+
+### Testes
+
+- Antes de finalizar qualquer tarefa, criar script de teste em `/tests`
+- Validar funcionalidade implementada através dos testes
+
+### Boas Práticas
+
+- Seguir PEP 8 e princípios de código limpo
+- Documentar funções e classes adequadamente
+- Manter o código modular e testável
